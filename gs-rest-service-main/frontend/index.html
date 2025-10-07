@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>API Greeting Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4f9, #08f);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background-color: #06f;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>💬 Greeting API Demo</h1>
+  <input id="name" placeholder="Escribe tu nombre">
+  <button onclick="getGreeting()">Enviar</button>
+  <h2 id="result"></h2>
+
+  <script>
+    function getGreeting() {
+      const name = document.getElementById("name").value;
+      fetch(`http://localhost:8080/greeting?name=${name}`)
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("result").textContent = data.content;
+        })
+        .catch(err => console.error("Error:", err));
+    }
+  </script>
+</body>
+</html>
+

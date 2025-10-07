@@ -1,0 +1,9 @@
+Ruta del frontend principal del Backend
+http://localhost:8080/greeting?name=Rodrigo
+Directorio donde se creo el archivo de texto con código para transformarlo a html
+*esto es para poder ingresar al localhost donde vamos a ingresar los proxys que van a ser guardados en el cache
+cd C:\Users\Asus\Desktop\frontend
+*Preguntar al profe
+python -m http.server 5500
+Ruta del frontend secundario donde se acoge el nuevo dato(proxy) y se guarda en el cache(dato guardado en el backend), si se ingresa un mismo nombre que ya esta guardado en el cache no debería aparecer en el terminal el mensaje de nombre generado (debe abrirse el html primero)
+http://localhost:5500
